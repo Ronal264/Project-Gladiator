@@ -127,16 +127,17 @@ const sitePages = [
 ]
 
 export default function Navbar({ category, onCategoryChange, onNavigate }: NavbarProps) {
+  const base = import.meta.env.BASE_URL
   return (
     <header className="sticky top-0 z-40 border-b border-white/5 bg-obsidian/80 backdrop-blur-2xl">
       <div className="mx-auto flex w-full max-w-6xl items-center gap-3 px-4 py-3 sm:px-6">
-        <a href="/" className="shrink-0" aria-label={`${site.name} home`}>
+        <a href={base} className="shrink-0" aria-label={`${site.name} home`}>
           <Logo />
         </a>
 
         <nav className="ml-auto hidden items-center gap-1 md:flex" aria-label="Site pages">
           <a
-            href="/"
+            href={base}
             onClick={(event) => {
               event.preventDefault()
               onNavigate('/')
@@ -148,7 +149,7 @@ export default function Navbar({ category, onCategoryChange, onNavigate }: Navba
           {sitePages.map((page) => (
             <a
               key={page.path}
-              href={page.path}
+              href={`${base}${page.path.replace(/^\//, '')}`}
               onClick={(event) => {
                 event.preventDefault()
                 onNavigate(page.path)
@@ -201,7 +202,7 @@ export default function Navbar({ category, onCategoryChange, onNavigate }: Navba
           {sitePages.map((page) => (
             <a
               key={page.path}
-              href={page.path}
+              href={`${base}${page.path.replace(/^\//, '')}`}
               onClick={(event) => {
                 event.preventDefault()
                 onNavigate(page.path)

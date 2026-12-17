@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://pdfgrid.app/sitemap.xml
+Sitemap: https://ronal264.github.io/Project-Gladiator/sitemap.xml

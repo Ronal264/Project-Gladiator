@@ -104,8 +104,16 @@ const pageMeta: Record<PageId, { title: string; description: string }> = {
 
 const pageIds = Object.keys(pageMeta) as PageId[]
 
+/** Same value as the Vite `base`: '/Project-Gladiator/' in a build, '/' in dev. */
+const BASE = import.meta.env.BASE_URL
+
 function pathSegment(): string {
-  return window.location.pathname.replace(/^\/+|\/+$/g, '').toLowerCase()
+  const base = BASE.replace(/\/$/, '')
+  let path = window.location.pathname
+  if (base && path.toLowerCase().startsWith(base.toLowerCase())) {
+    path = path.slice(base.length)
+  }
+  return path.replace(/^\/+|\/+$/g, '').toLowerCase()
 }
 
 function readPageFromLocation(): PageId | null {
@@ -163,7 +171,7 @@ export default function App() {
       setPage(nextPage)
       setActiveId(nextTool)
       if (nextTool) track(nextTool)
-      window.history.pushState({}, '', clean ? `/${clean}` : '/')
+      window.history.pushState({}, '', clean ? `${BASE}${clean}` : BASE)
       window.scrollTo({ top: 0, behavior: 'smooth' })
     },
     [track],
@@ -174,7 +182,7 @@ export default function App() {
   const closeTool = useCallback(() => {
     setActiveId(null)
     setPage(null)
-    window.history.replaceState(null, '', '/')
+    window.history.replaceState(null, '', BASE)
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }, [])
 

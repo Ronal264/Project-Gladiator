@@ -33,7 +33,7 @@ export const creator: Creator = {
   phone: '+94 76 136 6480',
   phoneHref: 'tel:+94761366480',
   bio: "I'm Ronal Anthany—an 18-year-old student, creator, and musician from Negombo, Sri Lanka. I built PDFGrid from scratch with one simple rule: everyday PDF tools should be fast, free, and 100% private. Everything runs directly inside your browser with zero file uploads, zero paywalls, and no account required.",
-  avatar: '/founder.jpg',
+  avatar: `${import.meta.env.BASE_URL}founder.jpg`,
   monogram: 'RA',
   links: {
     github: '',
