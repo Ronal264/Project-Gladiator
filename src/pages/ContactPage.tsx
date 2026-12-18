@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
 import {
-  AlertTriangle,
   Check,
   CheckCircle2,
   Clock,
@@ -337,17 +336,8 @@ export default function ContactPage() {
 
               <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                 <p className="flex items-start gap-1.5 text-[11px] text-slate-500">
-                  {contact.web3formsKey ? (
-                    <>
-                      <Mail className="mt-0.5 h-3 w-3 shrink-0" />
-                      Sends straight to our inbox.
-                    </>
-                  ) : (
-                    <>
-                      <AlertTriangle className="mt-0.5 h-3 w-3 shrink-0 text-amber-300/80" />
-                      No form key set, so your email app opens with the message ready.
-                    </>
-                  )}
+                  <Mail className="mt-0.5 h-3 w-3 shrink-0" />
+                  Sends straight to our inbox.
                 </p>
                 <button
                   type="submit"

@@ -11,12 +11,12 @@ const faqs: FaqItem[] = [
   {
     q: 'Are my PDF files ever uploaded to a server?',
     category: 'Privacy & Security',
-    a: 'No. Every file is read and changed in your own browser memory. There is no upload step, no storage and no copy on a server. If you open your browser developer tools and watch the network tab while a tool runs, you will see no file request leave the page.',
+    a: 'No. Every file is read and changed in your own browser memory. There is no upload step, no file storage and no copy on a server.',
   },
   {
     q: 'How does PDFGrid keep my documents 100% private?',
     category: 'Privacy & Security',
-    a: `The tools are built with pdf-lib and PDF.js, which run inside the page. The only things ${site.name} keeps are a small list of your recent tools in your own browser storage. Nothing about your documents is sent, logged or shared.`,
+    a: `The tools run inside your browser, so your documents never leave your device. Without an account, ${site.name} only keeps your recent tools in your own browser. If you sign in with Google, we also save your name, email, favorites and recent tool list to sync them across your devices. Your documents are never sent, stored or shared.`,
   },
   {
     q: 'Is PDFGrid completely free, and are there file size limits?',
@@ -31,12 +31,12 @@ const faqs: FaqItem[] = [
   {
     q: 'Do I need to create an account to use the tools?',
     category: 'Accounts & Pricing',
-    a: 'No. Every tool works as soon as the page loads. Sign-in is optional and only changes what you see in the header.',
+    a: 'No. Every tool works as soon as the page loads. Google sign-in is optional. It saves your favorite tools and recent history to your account so they follow you to other devices.',
   },
   {
     q: 'What are the benefits of signing in with Google?',
     category: 'Accounts & Pricing',
-    a: 'Right now, sign-in only shows your name and picture in the header. It never gives access to your files. It is the first step for saved favourites and presets, and the tools stay usable without it.',
+    a: 'Sign in with Google to mark favorite tools with a star and keep your recent history across your devices. Sign-in never gives access to your files, and every tool still runs on your own device. You can sign out at any time.',
   },
   {
     q: 'Why did a very large PDF take longer on my phone?',

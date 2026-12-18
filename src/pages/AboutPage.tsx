@@ -1,6 +1,5 @@
 import {
   ArrowRight,
-  Cpu,
   Github,
   HeartHandshake,
   Mail,
@@ -25,7 +24,7 @@ const pillars = [
   },
   {
     title: 'Zero Cost, No Paywalls',
-    body: 'No account, no trial, no watermark on your work. Every tool is free for personal and commercial use, and stays that way.',
+    body: 'No account needed, no trial, no watermark on your work. Every tool is free for personal and commercial use, and stays that way.',
     icon: HeartHandshake,
     tint: 'text-cyan-200 border-cyan-400/25 bg-cyan-400/10',
   },
@@ -35,13 +34,6 @@ const pillars = [
     icon: Zap,
     tint: 'text-violet-200 border-violet-400/25 bg-violet-400/10',
   },
-]
-
-const stack = [
-  { name: 'pdf-lib', note: 'Page edits and new PDF files' },
-  { name: 'PDF.js', note: 'Rendering, text and unlocking' },
-  { name: 'React', note: 'The interface you are using' },
-  { name: 'TypeScript', note: 'Fewer broken files, fewer errors' },
 ]
 
 export default function AboutPage({ onNavigate }: { onNavigate: (path: string) => void }) {
@@ -194,32 +186,6 @@ export default function AboutPage({ onNavigate }: { onNavigate: (path: string) =
               <p className="mt-2 text-xs leading-relaxed text-slate-400">{pillar.body}</p>
             </article>
           ))}
-        </div>
-      </section>
-
-      {/* Under the hood */}
-      <section className="mt-14">
-        <div className="glass rounded-3xl p-6">
-          <div className="flex items-center gap-2">
-            <Cpu className="h-4 w-4 text-cyan-300" />
-            <h2 className="font-display text-lg font-semibold text-white">Under the hood</h2>
-          </div>
-          <p className="mt-2 max-w-2xl text-xs leading-relaxed text-slate-400">
-            The same open tools that power desktop readers, shipped to your browser. No plugin, no
-            install, no server round trip.
-          </p>
-          <ul className="mt-4 flex flex-wrap gap-2">
-            {stack.map((item) => (
-              <li
-                key={item.name}
-                className="glass rounded-2xl px-3 py-2 text-xs text-slate-200"
-                title={item.note}
-              >
-                <span className="font-semibold text-white">{item.name}</span>
-                <span className="ml-2 text-[11px] text-slate-500">{item.note}</span>
-              </li>
-            ))}
-          </ul>
         </div>
       </section>
 

@@ -1,4 +1,4 @@
-import { ArrowUpRight } from 'lucide-react'
+import { ArrowUpRight, Star } from 'lucide-react'
 import { getCategory, type Accent, type Tool } from '../config/site'
 import { cn } from '../lib/utils'
 
@@ -60,19 +60,24 @@ type ToolCardProps = {
   tool: Tool
   onOpen: () => void
   index?: number
+  favorite?: boolean
+  onToggleFavorite?: () => void
 }
 
-export default function ToolCard({ tool, onOpen, index = 0 }: ToolCardProps) {
+export default function ToolCard({
+  tool,
+  onOpen,
+  index = 0,
+  favorite = false,
+  onToggleFavorite,
+}: ToolCardProps) {
   const category = getCategory(tool.category)
   const accent = accentStyles[category.accent]
 
   return (
-    <button
-      type="button"
-      onClick={onOpen}
+    <div
       style={{ animationDelay: `${Math.min(index, 9) * 40}ms` }}
-      className="group animate-card-in relative flex items-start gap-3.5 overflow-hidden rounded-2xl glass inner-highlight glow-border p-4 text-left transition duration-300 hover:-translate-y-0.5 hover:bg-white/[0.06] hover:shadow-[0_18px_45px_-22px_rgba(34,211,238,0.55)] active:translate-y-0 active:scale-[0.995]"
-      aria-label={`Open ${tool.name}`}
+      className="group animate-card-in relative overflow-hidden rounded-2xl glass inner-highlight glow-border transition duration-300 hover:-translate-y-0.5 hover:bg-white/[0.06] hover:shadow-[0_18px_45px_-22px_rgba(34,211,238,0.55)] active:translate-y-0"
     >
       <div
         className={cn(
@@ -82,33 +87,61 @@ export default function ToolCard({ tool, onOpen, index = 0 }: ToolCardProps) {
       />
       <span className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/[0.07] to-transparent transition-transform duration-700 group-hover:translate-x-full" />
 
-      <span
+      <button
+        type="button"
+        onClick={onOpen}
         className={cn(
-          'relative grid h-10 w-10 shrink-0 place-items-center rounded-xl border transition duration-300 group-hover:scale-105 group-hover:rotate-[-4deg]',
-          accent.icon,
+          'relative flex w-full items-start gap-3.5 p-4 text-left active:scale-[0.995]',
+          onToggleFavorite ? 'pr-12' : 'pr-10',
         )}
+        aria-label={`Open ${tool.name}`}
       >
-        <tool.icon className="h-5 w-5" strokeWidth={1.9} />
-      </span>
-
-      <span className="relative min-w-0 flex-1">
-        <span className="flex items-center gap-1.5">
-          <span className="font-display text-sm font-semibold tracking-tight text-white">
-            {tool.name}
-          </span>
-          {tool.popular && (
-            <span
-              className={cn('h-1.5 w-1.5 shrink-0 rounded-full shadow-[0_0_8px_currentColor]', accent.dot)}
-              title="Popular tool"
-            />
+        <span
+          className={cn(
+            'relative grid h-10 w-10 shrink-0 place-items-center rounded-xl border transition duration-300 group-hover:scale-105 group-hover:rotate-[-4deg]',
+            accent.icon,
           )}
+        >
+          <tool.icon className="h-5 w-5" strokeWidth={1.9} />
         </span>
-        <span className="mt-1 block text-xs leading-relaxed text-slate-400 line-clamp-2">
-          {tool.short}
-        </span>
-      </span>
 
-      <ArrowUpRight className="relative mt-1 h-4 w-4 shrink-0 text-slate-600 transition duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white" />
-    </button>
+        <span className="relative min-w-0 flex-1">
+          <span className="flex items-center gap-1.5">
+            <span className="font-display text-sm font-semibold tracking-tight text-white">
+              {tool.name}
+            </span>
+            {tool.popular && (
+              <span
+                className={cn('h-1.5 w-1.5 shrink-0 rounded-full shadow-[0_0_8px_currentColor]', accent.dot)}
+                title="Popular tool"
+              />
+            )}
+          </span>
+          <span className="mt-1 block text-xs leading-relaxed text-slate-400 line-clamp-2">
+            {tool.short}
+          </span>
+        </span>
+      </button>
+
+      {onToggleFavorite ? (
+        <button
+          type="button"
+          onClick={onToggleFavorite}
+          aria-label={favorite ? `Remove ${tool.name} from favorites` : `Add ${tool.name} to favorites`}
+          aria-pressed={favorite}
+          title={favorite ? 'Remove from favorites' : 'Add to favorites'}
+          className={cn(
+            'absolute right-3 top-3 grid h-8 w-8 place-items-center rounded-full border transition',
+            favorite
+              ? 'border-amber-300/40 bg-amber-400/15 text-amber-200'
+              : 'border-white/10 bg-white/[0.04] text-slate-500 hover:border-white/25 hover:text-white',
+          )}
+        >
+          <Star className="h-4 w-4" fill={favorite ? 'currentColor' : 'none'} />
+        </button>
+      ) : (
+        <ArrowUpRight className="pointer-events-none absolute right-4 top-4 h-4 w-4 text-slate-600 transition duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white" />
+      )}
+    </div>
   )
 }

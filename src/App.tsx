@@ -15,7 +15,8 @@ import {
   type CategoryId,
   type ToolId,
 } from './config/site'
-import { useRecentTools } from './lib/recent'
+import { useAccountData } from './hooks/useAccountData'
+import { useAuth } from './hooks/useAuth'
 import AboutPage from './pages/AboutPage'
 import ContactPage from './pages/ContactPage'
 import FaqPage from './pages/FaqPage'
@@ -139,7 +140,8 @@ export default function App() {
   const [category, setCategory] = useState<'all' | CategoryId>('all')
   const [activeId, setActiveId] = useState<ToolId | null>(readToolFromLocation)
   const [page, setPage] = useState<PageId | null>(readPageFromLocation)
-  const { recent, track } = useRecentTools()
+  const { user } = useAuth()
+  const { favorites, recent, toggleFavorite, track } = useAccountData(user)
 
   const activeTool = getTool(activeId)
 
@@ -262,6 +264,7 @@ export default function App() {
               onOpenTool={openTool}
               results={filteredTools}
               recent={recent}
+              favorites={favorites}
             />
 
             <FeaturedCarousel onOpenTool={openTool} />
@@ -272,6 +275,8 @@ export default function App() {
                 query={query}
                 category={category}
                 onOpen={openTool}
+                favorites={favorites}
+                onToggleFavorite={user ? toggleFavorite : undefined}
                 onReset={() => {
                   setQuery('')
                   setCategory('all')

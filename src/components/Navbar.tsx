@@ -27,7 +27,7 @@ function GoogleIcon({ className }: { className?: string }) {
 }
 
 function UserMenu() {
-  const { user, busy, error, signIn, signOut, configured } = useAuth()
+  const { user, busy, loading, error, signIn, signOut, configured } = useAuth()
   const [open, setOpen] = useState(false)
   const wrapRef = useRef<HTMLDivElement>(null)
 
@@ -40,24 +40,24 @@ function UserMenu() {
     return () => document.removeEventListener('mousedown', onClick)
   }, [open])
 
+  if (loading) return null
+  if (!configured) return null
+
   if (!user) {
     return (
       <div className="flex flex-col items-end gap-1">
         <button
           type="button"
-          onClick={signIn}
+          onClick={() => void signIn()}
           disabled={busy}
           className="btn-secondary !gap-2 whitespace-nowrap !px-3 !py-2 text-xs sm:!px-3.5 sm:text-sm"
         >
           {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <GoogleIcon className="h-4 w-4 shrink-0" />}
           <span className="whitespace-nowrap">
-            Continue with Google
+            {busy ? 'Signing in…' : 'Sign in with Google'}
           </span>
         </button>
         {error && <span className="max-w-[16rem] text-right text-[11px] text-rose-300">{error}</span>}
-        {!configured && (
-          <span className="hidden text-[10px] uppercase tracking-widest text-slate-500 sm:block">Demo mode</span>
-        )}
       </div>
     )
   }
@@ -92,9 +92,8 @@ function UserMenu() {
             <p className="truncate text-xs text-slate-400">{user.email ?? 'Signed in'}</p>
           </div>
           <div className="mx-1 my-1 rounded-xl border border-cyan-400/20 bg-cyan-400/5 px-3 py-2 text-[11px] text-cyan-100">
-            {user.demo
-              ? 'Demo account. Add Firebase keys in .env to enable real Google sign-in.'
-              : 'Signed in and ready. Every tool still runs on your device.'}
+            Your favorite tools and recent history are saved to your account. Your files stay on your
+            device.
           </div>
           <button
             type="button"

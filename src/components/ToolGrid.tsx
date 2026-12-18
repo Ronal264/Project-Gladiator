@@ -8,20 +8,44 @@ type ToolGridProps = {
   query: string
   category: 'all' | CategoryId
   onOpen: (id: ToolId) => void
+  favorites: ToolId[]
+  onToggleFavorite?: (id: ToolId) => void
   onReset: () => void
 }
 
-function Grid({ items, onOpen }: { items: Tool[]; onOpen: (id: ToolId) => void }) {
+type GridProps = {
+  items: Tool[]
+  onOpen: (id: ToolId) => void
+  favorites: ToolId[]
+  onToggleFavorite?: (id: ToolId) => void
+}
+
+function Grid({ items, onOpen, favorites, onToggleFavorite }: GridProps) {
   return (
     <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
       {items.map((tool, index) => (
-        <ToolCard key={tool.id} tool={tool} index={index} onOpen={() => onOpen(tool.id)} />
+        <ToolCard
+          key={tool.id}
+          tool={tool}
+          index={index}
+          onOpen={() => onOpen(tool.id)}
+          favorite={favorites.includes(tool.id)}
+          onToggleFavorite={onToggleFavorite ? () => onToggleFavorite(tool.id) : undefined}
+        />
       ))}
     </div>
   )
 }
 
-export default function ToolGrid({ tools, query, category, onOpen, onReset }: ToolGridProps) {
+export default function ToolGrid({
+  tools,
+  query,
+  category,
+  onOpen,
+  favorites,
+  onToggleFavorite,
+  onReset,
+}: ToolGridProps) {
   const grouped = !query && category === 'all'
 
   if (!tools.length) {
@@ -69,7 +93,12 @@ export default function ToolGrid({ tools, query, category, onOpen, onReset }: To
             {tools.length} tools
           </span>
         </div>
-        <Grid items={tools} onOpen={onOpen} />
+        <Grid
+          items={tools}
+          onOpen={onOpen}
+          favorites={favorites}
+          onToggleFavorite={onToggleFavorite}
+        />
       </section>
     )
   }
@@ -99,7 +128,12 @@ export default function ToolGrid({ tools, query, category, onOpen, onReset }: To
               </span>
               <span className="ml-1 hidden truncate text-xs text-slate-500 sm:block">{item.short}</span>
             </div>
-            <Grid items={list} onOpen={onOpen} />
+            <Grid
+              items={list}
+              onOpen={onOpen}
+              favorites={favorites}
+              onToggleFavorite={onToggleFavorite}
+            />
           </section>
         )
       })}

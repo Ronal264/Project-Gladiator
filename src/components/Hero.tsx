@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { CornerDownLeft, History, Search, ShieldCheck, Sparkles, WifiOff, Zap } from 'lucide-react'
+import { CornerDownLeft, History, Search, ShieldCheck, Sparkles, Star, WifiOff, Zap } from 'lucide-react'
 import {
   getCategory,
   getTool,
@@ -18,12 +18,13 @@ type HeroProps = {
   onOpenTool: (id: ToolId) => void
   results: Tool[]
   recent: ToolId[]
+  favorites: ToolId[]
 }
 
 const isMac = typeof navigator !== 'undefined' && /Mac|iPhone|iPad/i.test(navigator.userAgent)
 const shortcut = isMac ? '⌘ K' : 'Ctrl K'
 
-export default function Hero({ query, onQueryChange, onOpenTool, results, recent }: HeroProps) {
+export default function Hero({ query, onQueryChange, onOpenTool, results, recent, favorites }: HeroProps) {
   const inputRef = useRef<HTMLInputElement>(null)
   const [focused, setFocused] = useState(false)
 
@@ -42,6 +43,7 @@ export default function Hero({ query, onQueryChange, onOpenTool, results, recent
   const suggestions = useMemo(() => results.slice(0, 6), [results])
   const showList = focused && query.trim().length > 0
   const recentTools = recent.map((id) => getTool(id)).filter((tool): tool is Tool => Boolean(tool))
+  const favoriteTools = favorites.map((id) => getTool(id)).filter((tool): tool is Tool => Boolean(tool))
 
   return (
     <section id="top" className="relative mx-auto w-full max-w-4xl px-4 pb-1 pt-6 text-center sm:px-6 sm:pt-8">
@@ -142,6 +144,30 @@ export default function Hero({ query, onQueryChange, onOpenTool, results, recent
           </div>
         )}
       </div>
+
+      {favoriteTools.length > 0 && (
+        <div className="mask-fade-x mx-auto mt-3 flex max-w-2xl items-center gap-2 animate-fade-up overflow-x-auto no-scrollbar [animation-delay:100ms]">
+          <span className="flex shrink-0 items-center gap-1.5 pr-1 text-[10px] font-semibold uppercase tracking-widest text-amber-200/80">
+            <Star className="h-3 w-3" fill="currentColor" /> Favorites
+          </span>
+          {favoriteTools.map((tool) => {
+            const accent = accentStyles[getCategory(tool.category).accent]
+            return (
+              <button
+                key={tool.id}
+                type="button"
+                onClick={() => onOpenTool(tool.id)}
+                className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-amber-300/25 bg-amber-400/[0.07] py-1 pl-1 pr-2.5 text-[11px] font-medium text-amber-100 transition hover:border-amber-300/50 hover:bg-amber-400/15"
+              >
+                <span className={cn('grid h-5 w-5 place-items-center rounded-full border', accent.icon)}>
+                  <tool.icon className="h-3 w-3" />
+                </span>
+                {tool.name}
+              </button>
+            )
+          })}
+        </div>
+      )}
 
       {recentTools.length > 0 && (
         <div className="mask-fade-x mx-auto mt-3 flex max-w-2xl items-center gap-2 animate-fade-up overflow-x-auto no-scrollbar [animation-delay:120ms]">

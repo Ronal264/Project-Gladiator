@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react'
 import { Mail, Phone, ShieldCheck, X } from 'lucide-react'
 import { categories, getCategory, site, toolsByCategory, type ToolId } from '../config/site'
 import { contact } from '../config/team'
-import { firebaseConfigured } from '../lib/firebase'
 import Logo from './Logo'
 
 type LegalKey = 'privacy' | 'terms'
@@ -12,9 +11,10 @@ const legalContent: Record<LegalKey, { title: string; body: string[] }> = {
     title: 'Privacy Policy',
     body: [
       `${site.name} is built so your documents stay yours. Every file you open is read in your browser memory. No file, page, image or password is sent to a server, stored, or shared.`,
-      'We do not use upload servers, file storage, or accounts to run tools. Closing the tab removes every file from memory.',
-      'We keep no usage profile. The only data your browser stores for us is the list of your last four opened tools. It stays in your own browser and you can clear it at any time from your browser settings.',
-      'Optional Google sign-in is used only to show your name and picture in the header. It never gives us access to your files.',
+      'You do not need an account to use the tools. Closing the tab removes every file from memory.',
+      'In your browser we keep a short list of your recent tools and favorites. Without sign-in, this list stays on your device and you can clear it from your browser settings at any time.',
+      'Sign-in with Google is optional. When you sign in, we store your name, email address, profile picture, favorite tools and recent tool list in our secure database so they appear on every device you use. We never store your documents or the contents of your files.',
+      'You can ask us to delete your account and stored data at any time by writing to the address in the footer.',
       'If advertising is switched on for this site, the ad network may set its own cookies. You can block them with your browser or an ad blocker, and the tools still work.',
       'Questions about your data? Write to us at the address in the footer.',
     ],
@@ -95,8 +95,8 @@ export default function Footer({ onOpenTool, onNavigate }: FooterProps) {
         <div className="max-w-sm">
           <Logo />
           <p className="mt-3 text-xs leading-relaxed text-slate-500">
-            {site.name} is a free PDF tool set that runs entirely in your browser. No accounts, no
-            uploads, no file size tricks.
+            {site.name} is a free PDF tool set that runs entirely in your browser. No account
+            needed, no uploads, no file size tricks.
           </p>
           <p className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-emerald-400/20 bg-emerald-400/[0.07] px-2.5 py-1 text-[11px] font-medium text-emerald-200">
             <ShieldCheck className="h-3.5 w-3.5" />
@@ -178,7 +178,7 @@ export default function Footer({ onOpenTool, onNavigate }: FooterProps) {
             <ul className="space-y-1.5 text-slate-400">
               <li>{toolsByCategory('organize').length} organize tools</li>
               <li>All processing local</li>
-              <li>{firebaseConfigured ? 'Google sign-in ready' : 'Sign-in in demo mode'}</li>
+              <li>Google sign-in available</li>
             </ul>
           </div>
         </div>
