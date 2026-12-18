@@ -1,29 +1,29 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://ronal264.github.io/Project-Gladiator/</loc>
+    <loc>https://project-gladiator.vercel.app/</loc>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
-  <url><loc>https://ronal264.github.io/Project-Gladiator/about</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://ronal264.github.io/Project-Gladiator/faq</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://ronal264.github.io/Project-Gladiator/contact</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://ronal264.github.io/Project-Gladiator/merge-pdf</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://ronal264.github.io/Project-Gladiator/compress-pdf</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://ronal264.github.io/Project-Gladiator/split-pdf</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://ronal264.github.io/Project-Gladiator/pdf-to-images</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://ronal264.github.io/Project-Gladiator/images-to-pdf</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://ronal264.github.io/Project-Gladiator/sign-pdf</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://ronal264.github.io/Project-Gladiator/rotate-pdf</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://ronal264.github.io/Project-Gladiator/watermark</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://ronal264.github.io/Project-Gladiator/organize-pages</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://ronal264.github.io/Project-Gladiator/unlock-pdf</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://ronal264.github.io/Project-Gladiator/redact-pdf</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://ronal264.github.io/Project-Gladiator/pdf-to-text</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://ronal264.github.io/Project-Gladiator/crop-pdf</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://ronal264.github.io/Project-Gladiator/page-numbers</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://ronal264.github.io/Project-Gladiator/add-text</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://ronal264.github.io/Project-Gladiator/sanitize-pdf</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://ronal264.github.io/Project-Gladiator/text-to-pdf</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://ronal264.github.io/Project-Gladiator/pdf-info</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://project-gladiator.vercel.app/about</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://project-gladiator.vercel.app/faq</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://project-gladiator.vercel.app/contact</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://project-gladiator.vercel.app/merge-pdf</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://project-gladiator.vercel.app/compress-pdf</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://project-gladiator.vercel.app/split-pdf</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://project-gladiator.vercel.app/pdf-to-images</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://project-gladiator.vercel.app/images-to-pdf</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://project-gladiator.vercel.app/sign-pdf</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://project-gladiator.vercel.app/rotate-pdf</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://project-gladiator.vercel.app/watermark</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://project-gladiator.vercel.app/organize-pages</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://project-gladiator.vercel.app/unlock-pdf</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://project-gladiator.vercel.app/redact-pdf</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://project-gladiator.vercel.app/pdf-to-text</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://project-gladiator.vercel.app/crop-pdf</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://project-gladiator.vercel.app/page-numbers</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://project-gladiator.vercel.app/add-text</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://project-gladiator.vercel.app/sanitize-pdf</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://project-gladiator.vercel.app/text-to-pdf</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://project-gladiator.vercel.app/pdf-info</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
 </urlset>

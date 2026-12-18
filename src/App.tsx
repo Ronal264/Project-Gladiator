@@ -104,7 +104,7 @@ const pageMeta: Record<PageId, { title: string; description: string }> = {
 
 const pageIds = Object.keys(pageMeta) as PageId[]
 
-/** Same value as the Vite `base`: '/Project-Gladiator/' in a build, '/' in dev. */
+/** Same value as the Vite `base`: '/' on Vercel. */
 const BASE = import.meta.env.BASE_URL
 
 function pathSegment(): string {

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ronal264.github.io/Project-Gladiator/sitemap.xml
+Sitemap: https://project-gladiator.vercel.app/sitemap.xml

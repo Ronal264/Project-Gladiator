@@ -30,7 +30,7 @@ export const site = {
   tagline: 'Every PDF Tool You Need. Free, Instant & Private.',
   description:
     'Free browser-based PDF tools. Merge, split, organize, rotate, crop, compress, unlock, sign, watermark, redact and convert PDFs to and from images and text. Files never leave your device.',
-  url: 'https://ronal264.github.io/Project-Gladiator',
+  url: 'https://project-gladiator.vercel.app',
   email: 'anthanyronal@gmail.com',
   privacyBadge: '100% Private — Processed locally in your browser',
   trustBadge: '100% Local Browser Processing — Your files never leave your device',
